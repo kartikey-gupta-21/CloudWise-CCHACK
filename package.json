@@ -1,0 +1,13 @@
+{
+  "name": "cloudwise-abes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CloudWise - ABES Cloud service model and cost advisor",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
