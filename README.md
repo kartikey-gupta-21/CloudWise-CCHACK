@@ -30,8 +30,9 @@ Add these after deployment:
 
 ## Architecture
 
-![CloudWise architecture](<img width="1200" height="590" alt="image" src="https://github.com/user-attachments/assets/de86c3ec-0f4a-46a5-83b6-f806f75d4438" />
-)
+![CloudWise architecture]
+<img width="1200" height="590" alt="image" src="https://github.com/user-attachments/assets/5f2ad6ef-8158-450c-9ae8-db1ad9e035e3" />
+
 
 The browser is the presentation layer. A stateless Node.js server serves the application and exposes health/rate-card endpoints. The decision rules, fictional rate card, and simulation run locally in the client for immediate, transparent results. No personal information or payment data is collected.
 
