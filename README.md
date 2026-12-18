@@ -6,8 +6,8 @@ CloudWise is an individual academic project for **Fundamental Cloud Computing (2
 
 Add these after deployment:
 
-- Deployed application: `https://YOUR-APP.onrender.com`
-- Health endpoint: `https://YOUR-APP.onrender.com/health`
+- Deployed application: `https://cloudwise-cchack.onrender.com`
+- Health endpoint: `https://cloudwise-cchack.onrender.com/health`
 
 ## Features
 
