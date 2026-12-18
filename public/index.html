@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CloudWise recommends cloud service and deployment models and estimates ABES Cloud costs.">
+  <title>CloudWise | ABES Cloud Advisor</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="CloudWise home"><span class="brand-mark">☁</span>CloudWise</a>
+    <nav aria-label="Primary navigation"><a href="#advisor">Advisor</a><a href="#costing">Cost explorer</a><a href="#scaling">Scaling lab</a></nav>
+    <span class="badge">ABES Cloud · Demo</span>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Cloud computing decision workspace</p>
+        <h1>Choose a cloud model with confidence.</h1>
+        <p class="hero-copy">CloudWise turns application needs into a transparent recommendation, a monthly estimate, and a 24-hour elasticity plan.</p>
+        <a class="button primary" href="#advisor">Start your assessment <span>→</span></a>
+      </div>
+      <aside class="hero-card" aria-label="CloudWise capabilities">
+        <div class="mini-icon">↗</div><strong>One clear decision</strong><p>Service model, deployment model and explanation.</p>
+        <div class="metric-row"><div><b>3</b><span>service models</span></div><div><b>24h</b><span>scaling view</span></div><div><b>₹</b><span>cost estimate</span></div></div>
+      </aside>
+    </section>
+
+    <section id="advisor" class="section grid-two">
+      <div>
+        <p class="eyebrow">01 · Needs assessment</p>
+        <h2>Tell us what you are building.</h2>
+        <p class="muted">Recommendations use explainable rules. Change any input and review the reasons behind the result.</p>
+        <form id="advisor-form" class="form-card">
+          <label>Application type<select id="appType"><option value="custom">Custom web or mobile application</option><option value="internal">Internal business tool</option><option value="collaboration">Email, collaboration or productivity</option><option value="data">Data-intensive analytics application</option></select></label>
+          <label>How much code control do you need?<select id="control"><option value="high">High — I need infrastructure-level control</option><option value="medium" selected>Medium — focus on code, not servers</option><option value="low">Low — ready-to-use software is enough</option></select></label>
+          <label>Expected monthly active users<input id="users" type="number" min="1" value="120" required></label>
+          <label>Data sensitivity<select id="sensitivity"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High / regulated</option></select></label>
+          <label>Traffic pattern<select id="traffic"><option value="steady">Mostly steady</option><option value="variable" selected>Variable by hour or event</option><option value="seasonal">Seasonal / campaign driven</option></select></label>
+          <button class="button primary" type="submit">Generate recommendation <span>→</span></button>
+        </form>
+      </div>
+      <div class="result-wrap" aria-live="polite">
+        <p class="eyebrow">Recommendation</p>
+        <article id="recommendation" class="recommendation"><p class="placeholder">Complete the assessment to see your cloud strategy.</p></article>
+        <div class="rule-note"><span>✦</span><p><strong>Explainable by design.</strong> Every recommendation is based on the requirements you selected—not a black box.</p></div>
+      </div>
+    </section>
+
+    <section id="costing" class="section tinted">
+      <div class="section-heading"><div><p class="eyebrow">02 · Cost explorer</p><h2>Estimate a monthly ABES Cloud bill.</h2></div><p class="muted">Fictional academic rate card. Values are for comparison only.</p></div>
+      <div class="cost-layout">
+        <form id="cost-form" class="form-card compact">
+          <label>Service model<select id="costModel"><option value="iaas">IaaS</option><option value="paas" selected>PaaS</option><option value="saas">SaaS</option></select></label>
+          <div id="infra-inputs"><label>Virtual CPUs<input id="vcpu" type="number" min="1" max="64" value="2"></label><label>Memory (GB)<input id="memory" type="number" min="1" max="256" value="4"></label><label>Storage (GB)<input id="storage" type="number" min="1" max="5000" value="30"></label><label>Database (GB)<input id="database" type="number" min="0" max="5000" value="5"></label><label>Outbound bandwidth (GB)<input id="bandwidth" type="number" min="0" max="10000" value="20"></label></div>
+          <label>Users / seats<input id="seats" type="number" min="1" value="120"></label>
+          <button class="button secondary" type="submit">Update estimate</button>
+        </form>
+        <article class="cost-result"><div class="cost-top"><span>Estimated monthly cost</span><h3 id="total-cost">₹0</h3><small id="cost-caption">Select a model to calculate</small></div><div id="cost-breakdown" class="breakdown"></div><div class="cost-footer"><span>Rate card</span><strong>ABES-2026.1</strong></div></article>
+      </div>
+    </section>
+
+    <section id="scaling" class="section">
+      <div class="section-heading"><div><p class="eyebrow">03 · Elasticity lab</p><h2>Simulate 24 hours of auto-scaling.</h2></div><p class="muted">Peak load adjusts from your roll-number seed.</p></div>
+      <div class="scaling-layout">
+        <div class="form-card compact"><label>Last two digits of roll number<input id="rollSeed" type="number" min="0" max="99" value="25"></label><label>Baseline requests / hour<input id="baseline" type="number" min="10" max="10000" value="120"></label><label>Each instance handles requests / hour<input id="capacity" type="number" min="10" max="5000" value="150"></label><label>Auto-scale threshold<select id="threshold"><option value="0.6">60% utilization</option><option value="0.7" selected>70% utilization</option><option value="0.8">80% utilization</option></select></label><button id="simulate" class="button secondary" type="button">Run simulation</button></div>
+        <article class="chart-card"><div class="chart-summary"><div><span>Peak demand</span><b id="peak-demand">—</b></div><div><span>Max instances</span><b id="max-instances">—</b></div><div><span>Average utilization</span><b id="avg-utilization">—</b></div></div><div class="chart-key"><span><i class="key demand"></i> Demand (requests/h)</span><span><i class="key instances"></i> Instances</span></div><div id="chart" class="chart" role="img" aria-label="24 hour auto-scaling chart"></div><div class="hour-labels"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></article>
+      </div>
+      <p id="scaling-explanation" class="insight"></p>
+    </section>
+
+    <section class="principles"><p class="eyebrow">What this demonstrates</p><div class="principle-grid"><article><span>01</span><h3>On-demand service</h3><p>Resources are selected when needed, with visible consumption.</p></article><article><span>02</span><h3>Measured service</h3><p>Costs are broken down by compute, storage, database, bandwidth and seats.</p></article><article><span>03</span><h3>Rapid elasticity</h3><p>Capacity changes automatically as a 24-hour workload rises and falls.</p></article></div></section>
+  </main>
+  <footer><span>CloudWise · Fundamental Cloud Computing (25VA302)</span><a href="/health" target="_blank" rel="noreferrer">System health ↗</a></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
