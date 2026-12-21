@@ -40,7 +40,7 @@ The browser is the presentation layer. A stateless Node.js server serves the app
 
 - Frontend: HTML5, CSS3, vanilla JavaScript
 - Backend: Node.js built-in `http`, `fs`, and `path` modules
-- Hosting: Render free web service (recommended) or any approved platform that supports Node.js
+- Hosting: Render free web service 
 - Source control: GitHub public repository
 
 
